@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a Maven plugin for generating MuleSoft APIKit flows from REST (RAML) or SOAP (WSDL) specifications. The plugin scaffolds Mule 4 flows and configurations automatically.
+This is a Maven plugin for generating MuleSoft APIKit flows from REST (RAML or OAS 3.0) or SOAP (WSDL) specifications. The plugin scaffolds Mule 4 flows and configurations automatically.
+
+See [AGENTS.md](AGENTS.md) for the CI-matched Maven wrapper checks and issue triage guidance.
 
 ## Essential Commands
 
@@ -20,17 +22,12 @@ This is a Maven plugin for generating MuleSoft APIKit flows from REST (RAML) or 
 - **Generate SOAP flows**: `mvn apikit-flow-generator:generateFlowSoap`
 
 ### Testing Plugin Goals Locally
-After building with `mvn install`, test in a target Mule project:
-```bash
-mvn com.avioconsulting.mule:apikit-flow-generator-maven-plugin:generateFlowRest \
-    -Dlocal.raml.directory=/path/to/raml \
-    -Dmain.raml=api.raml
-```
+After building with `mvn install`, use the [local contract example in README.md](README.md#rest-contract-sources) in a target Mule project.
 
 ## Code Architecture
 
 ### Core Components
-- **RestGenerateMojo.groovy**: Maven goal for REST API flow generation from RAML specs
+- **RestGenerateMojo.groovy**: Maven goal for REST API flow generation from RAML or OAS specs
 - **SoapGenerateMojo.groovy**: Maven goal for SOAP service flow generation from WSDL files
 - **RestGenerator.groovy**: Core logic for REST flow scaffolding using MuleSoft APIKit scaffolder
 - **SoapGenerator.groovy**: Core logic for SOAP flow generation and XML manipulation
@@ -46,7 +43,7 @@ mvn com.avioconsulting.mule:apikit-flow-generator-maven-plugin:generateFlowRest 
 
 ### Key Dependencies
 - **Groovy 3.0.11**: Primary language for plugin implementation
-- **MuleSoft APIKit Scaffolder 2.4.2**: Core scaffolding functionality
+- **MuleSoft APIKit Scaffolder 2.7.0**: Core scaffolding functionality
 - **WSDL4J 1.6.3**: WSDL parsing for SOAP generation
 - **Apache HttpClient 4.5.14**: HTTP operations for Design Center integration
 
